@@ -1,21 +1,11 @@
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class Expenses {
-    private static List<String> categories = new ArrayList<>();
+    private static List<String> categories = Categories.categoriesList();
     private double amount;
     private String description;
     private String category;
 
-    static {
-        Collections.addAll(categories,
-                "recreation",
-                          "feeding",
-                          "transport",
-                          "utilities",
-                          "entertainment");
-    }
 
     public Expenses(double amount, String description, String category) {
         setAmount(amount);

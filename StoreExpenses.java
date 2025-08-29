@@ -6,6 +6,7 @@ import java.io.IOException;
 public class StoreExpenses {
     public static final String expenseFileName = "Expenses.txt";
     public static final File expenseFile = new File(expenseFileName);
+    private static String expenseAddedRemark = "Expense add!";
 
     public static void addNewExpense(Expenses expenses) {
         try {
@@ -13,12 +14,12 @@ public class StoreExpenses {
                 System.out.println("File does not exist. Creating file...");
                 expenseFile.createNewFile();
                 addNewExpenseLogic(expenses);
-                System.out.println("Expenses add");
+                System.out.println(expenseAddedRemark);
             }
             addNewExpenseLogic(expenses);
-            System.out.println("Expense added");
+            System.out.println(expenseAddedRemark);
         } catch (IOException e) {
-            e.printStackTrace();
+            System.out.println("Error adding new expense: " + e);;
         }
     }
 
@@ -31,7 +32,7 @@ public class StoreExpenses {
             else
                 System.out.println("File already exists");
         } catch (IOException e) {
-            e.printStackTrace();
+            System.out.println("Error creating file : " + e);;
         }
     }
 
