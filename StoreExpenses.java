@@ -6,10 +6,10 @@ import java.io.IOException;
 public class StoreExpenses {
     public static final String expenseFileName = "Expenses.txt";
     public static final File expenseFile = new File(expenseFileName);
-    private static String expenseAddedRemark = "Expense add!";
 
     public static void addNewExpense(Expenses expenses) {
         try {
+            String expenseAddedRemark = "New Expense add!";
             if (!expenseFile.exists()) {
                 System.out.println("File does not exist. Creating file...");
                 expenseFile.createNewFile();

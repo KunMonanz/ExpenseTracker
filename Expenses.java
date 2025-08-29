@@ -1,11 +1,10 @@
 import java.util.List;
 
 public class Expenses {
-    private static List<String> categories = Categories.categoriesList();
+    private static final List<String> categories = Categories.categoriesList();
     private double amount;
     private String description;
     private String category;
-
 
     public Expenses(double amount, String description, String category) {
         setAmount(amount);
@@ -25,7 +24,7 @@ public class Expenses {
                 "-----------------------------";
     }
 
-    public void setAmount(double amount) {
+    private void setAmount(double amount) {
         if (amount > 0) {
             this.amount = amount;
         }
@@ -33,7 +32,7 @@ public class Expenses {
             throw new IllegalArgumentException("Invalid amount input, amount should be greater than 0");
     }
 
-    public void setCategory(String category) {
+    private void setCategory(String category) {
         if (categories.contains(category.toLowerCase())) {
             this.category = category;
         }
@@ -44,7 +43,7 @@ public class Expenses {
         }
     }
 
-    public void setDescription(String description) {
+    private void setDescription(String description) {
         if (description.length() < 255) {
             this.description = description;
         }
@@ -63,9 +62,4 @@ public class Expenses {
     public String getDescription() {
         return description;
     }
-
-    public static List<String> getCategories() {
-        return categories;
-    }
-
 }

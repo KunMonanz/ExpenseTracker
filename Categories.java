@@ -4,7 +4,7 @@ import java.util.List;
 
 public class Categories {
     private static final String categoriesFileName = "Categories.txt";
-    public static File categoriesFile = new File(categoriesFileName);
+    private static final File categoriesFile = new File(categoriesFileName);
 
     public static void createCategoryFile() {
         try {
@@ -41,9 +41,14 @@ public class Categories {
             while ((line = reader.readLine()) != null)
                 categories.add(line);
         }catch (IOException e) {
-            e.printStackTrace();
+            System.out.println("Error: " + e);
         }
         return categories;
+    }
+
+    public static void getCategories() {
+        for (String category : categoriesList())
+            System.out.println("- " + category);
     }
 
     private static void addNewCategoryLogic(String newCategory){

@@ -4,16 +4,16 @@ import java.io.FileReader;
 import java.io.IOException;
 
 public class ReadExpenses {
-    private static File expenseFile = StoreExpenses.expenseFile;
-    private static String expenseFileName = StoreExpenses.expenseFileName;
+    private static final File expenseFile = StoreExpenses.expenseFile;
 
     public static void readExpenses(){
+        String expenseFileName = StoreExpenses.expenseFileName;
         try (BufferedReader reader = new BufferedReader(new FileReader(expenseFileName))){
             String line;
             while((line = reader.readLine()) != null)
                 System.out.println(line);
         }catch (IOException e){
-            e.printStackTrace();
+            System.out.println("Error reading expense file: " + e);
         }
     }
 
